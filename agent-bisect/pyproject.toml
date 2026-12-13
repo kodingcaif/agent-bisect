@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-bisect"
+version = "0.1.0"
+description = "git bisect for AI agent failures: record, replay, fork, bisect, export"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+agent-bisect = "agent_bisect.cli:main"
+
+[tool.setuptools]
+packages = ["agent_bisect"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
